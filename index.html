@@ -9,7 +9,7 @@
 <style>
 /* VOICE: un grimoire de druide qu'on se passe entre guildeux, simple et chaleureux
    IDEA: un parchemin roulé, écrit à l'encre, avec un sceau de cire
-   PICTURE: l'arbre de talents dessiné comme sur le parchemin, chaque talent est un médaillon
+   PICTURE: l'arbre de talents posé sur le parchemin, avec les vraies icônes du jeu
    COLOUR and TYPE: vélin, encre brun-noir, vert de mousse pour la nature, cire rouge sombre ; IM Fell + Alegreya
    LAYOUT: un rouleau centré, onglets des trois arbres, l'arbre puis la fiche du talent choisi */
 :root{color-scheme:light dark;
@@ -76,13 +76,19 @@ background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,v
 .grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,64px);column-gap:6px;row-gap:8px;position:relative}
 .tier{grid-column:1;align-self:center;font:13px Alegreya,serif;color:var(--soft);text-align:center}
 .link{grid-column:var(--c);justify-self:center;width:3px;background:var(--tc);opacity:.55;margin:32px 0 -32px;border-radius:2px}
-.node{grid-column:var(--c);grid-row:var(--r);justify-self:center;align-self:center;position:relative;width:54px;height:54px;border-radius:50%;
-border:2px solid var(--tc);background:radial-gradient(circle at 35% 30%,var(--vel),var(--vel2));color:var(--tc);
-font:18px "IM Fell English SC",serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.node{grid-column:var(--c);grid-row:var(--r);justify-self:center;align-self:center;position:relative;width:52px;height:52px;border-radius:7px;padding:0;
+border:2px solid #6b5a3c;background:#1d1610;color:var(--vel);
+font:18px "IM Fell English SC",serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.35);transition:transform .15s}
+.node img{position:absolute;inset:0;width:100%;height:100%;border-radius:5px;object-fit:cover}
+.node span{position:relative}
+.node img+span{display:none}
 .node:hover{transform:scale(1.06)}
-.node[aria-pressed=true]{background:var(--tc);color:var(--vel);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 30%,transparent)}
-.node b{position:absolute;right:-8px;bottom:-6px;font:600 12px Alegreya,serif;background:var(--vel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:0 5px}
-.node.final{border-width:3px;border-color:var(--gold)}
+.node[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 14px var(--gold)}
+.node b{position:absolute;z-index:1;right:-8px;bottom:-6px;font:600 12px Alegreya,serif;background:var(--vel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:0 5px}
+.node.final{border-color:var(--gold)}
+.hd{display:flex;gap:14px;align-items:center;margin:6px 0 2px}.hd img{width:56px;height:56px;border-radius:8px;border:2px solid var(--gold);flex:none}
+.hd h3{margin:0}
+.li{width:26px;height:26px;border-radius:4px;vertical-align:middle;margin-right:8px;border:1px solid var(--line)}
 .card{border-left:3px solid var(--tc);padding:6px 0 6px 20px;align-self:start;position:sticky;top:16px}
 @media(max-width:760px){.card{position:static}}
 .card .where{font-size:14px;color:var(--soft)}
@@ -96,7 +102,7 @@ font:18px "IM Fell English SC",serif;cursor:pointer;display:grid;place-items:cen
 </style>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <section class="tree" id="tree"></section>
-<p style="font-size:14px;color:var(--soft);margin-top:14px"><span class="star">*</span> Talent renommé en anglais le 25 novembre (Starlight Wrath, Moon and Stars). Le nom français affiché vient des données françaises du jeu et a pu changer depuis. Le chiffre sur chaque médaillon, c'est le nombre de points du talent.</p>
+<p style="font-size:14px;color:var(--soft);margin-top:14px"><span class="star">*</span> Talent renommé en anglais le 25 novembre (Starlight Wrath, Moon and Stars). Le nom français affiché vient des données françaises du jeu et a pu changer depuis. Le chiffre sur chaque icône, c'est le nombre de points du talent.</p>
 
 <style>
 .list h2,.box h2,.base h2,.src h2{font-size:clamp(26px,4vw,34px);margin:44px 0 12px;color:var(--ink)}
@@ -120,21 +126,6 @@ footer{margin-top:40px;text-align:center;font-style:italic;color:var(--soft);fon
   <h2>Tous les talents, en liste</h2>
   <div class="filt"><input id="q" type="search" placeholder="Chercher un talent (ex : renvoi, esquive, mana)" aria-label="Chercher un talent"></div>
   <table class="stack"><thead><tr><th>Palier</th><th>Talent</th><th>Pts</th><th>Ce que ça fait au max</th></tr></thead><tbody id="rows"></tbody></table>
-</section>
-
-<style>
-.disc{margin-top:40px}.disc h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px}
-.disc .msgs{display:grid;gap:14px;margin-top:12px}
-.msg{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:color-mix(in srgb,var(--vel2) 50%,transparent)}
-.msg .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.msg pre{margin:0;max-height:180px;overflow:auto;white-space:pre-wrap;font:13.5px/1.45 Alegreya,serif;color:var(--soft)}
-.cp{font:17px "IM Fell English SC",serif;min-height:44px;padding:6px 16px;border-radius:4px;border:1px solid var(--wax);background:var(--wax);color:#f6e7cf;cursor:pointer}
-.cp.ok{background:var(--moss);border-color:var(--moss)}
-</style>
-<section class="disc" id="discord">
-  <h2>À copier sur Discord</h2>
-  <p>Discord n'affiche pas les tableaux, alors chaque arbre est mis en forme pour un salon Discord, en messages de moins de 2000 caractères. Clique sur « Copier », colle dans Discord, puis passe au message suivant.</p>
-  <div class="msgs" id="msgs"></div>
 </section>
 
 <section class="box" id="renvoi">
@@ -239,6 +230,10 @@ restauration:{nom:"Restauration",c:"light-dark(#3f6a26,#9cc97a)",lead:"Les soins
 [5,2,"Rétablissement amélioré","Improved Regrowth",5,"Rétablissement : +50 % de chance de critique.","Un soin direct très fiable.",9],
 [6,1,"Croissance sauvage","Wild Growth",1,"Soigne la cible et son groupe (à 43,5 m) sur 7 s. Le gros des soins arrive au début.","Le talent final du soigneur.",12]]}
 };
+const IC={equilibre:{"0,1":"spell_nature_abolishmagic","0,2":"spell_arcane_arcane03","1,0":"spell_nature_sentinal","2,0":"spell_nature_stranglevines","1,2":"inv_staff_01","2,2":"spell_nature_natureresistancetotem","1,3":"spell_nature_naturetouchgrow","3,0":"spell_nature_insectswarm","1,1":"spell_nature_starfall","3,1":"spell_nature_purge","3,2":"spell_arcane_starfire","4,1":"spell_nature_naturesblessing","4,2":"ability_druid_eclipse","5,1":"ability_druid_dreamstate","6,1":"spell_nature_forceofnature","4,0":"inv_misc_herb_15"},
+farouche:{"0,1":"ability_hunter_pet_hyena","0,2":"spell_holy_blessingofstamina","1,1":"ability_ambush","1,2":"ability_druid_bash","1,3":"inv_misc_pelt_bear_03","1,0":"spell_nature_spiritwolf","2,2":"ability_hunter_pet_bear","2,0":"spell_shadow_vampiricaura","2,3":"inv_misc_monsterclaw_04","3,3":"ability_ghoulfrenzy","2,1":"ability_druid_ravage","3,1":"ability_druid_lacerate","4,3":"ability_druid_predatoryinstincts","3,2":"spell_druid_savagery","3,0":"ability_hunter_pet_cat","5,0":"ability_druid_primalagression","5,3":"ability_bullrush","4,1":"spell_nature_unyeildingstamina","6,1":"ability_racial_cannibalize","6,2":"spell_druid_displacement"},
+restauration:{"4,3":"spell_nature_tranquility","6,1":"ability_druid_flourish","4,1":"spell_nature_giftofthewaterspirit","3,3":"inv_relics_idolofrejuvenation","5,2":"spell_nature_resistnature","3,2":"spell_nature_rejuvenation","3,1":"spell_holy_elunesgrace","2,2":"spell_nature_protectionformnature","2,1":"ability_eyeoftheowl","2,3":"inv_misc_herb_felblossom","1,2":"spell_nature_wispsplode","1,1":"spell_frost_windwalkon","4,0":"spell_nature_ravenform","1,0":"spell_nature_healingtouch","0,1":"spell_nature_healingwavegreater","0,2":"spell_holy_blessingofagility"}};
+const icon=(k,t,sz)=>`https://wow.zamimg.com/images/wow/icons/${sz||'medium'}/${IC[k][t[0]+','+t[1]]}.jpg`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=s=>esc(s).replace('*','<span class="star">*</span>');
 const ini=s=>s.replace('*','').split(/[ '’]/).filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('')||s[0];
@@ -246,13 +241,13 @@ const tabs=document.getElementById('tabs'),tree=document.getElementById('tree');
 let cur='equilibre',sel=0;
 tabs.innerHTML=Object.entries(T).map(([k,v])=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}" style="--tc:${v.c}">${v.nom}</button>`).join('');
 function card(k,i){const v=T[k],t=v.t[i];return `<div class="where">${v.nom} · ligne ${t[0]+1} (${t[0]*5} points dans l'arbre) · ${t[4]} point${t[4]>1?'s':''}</div>
-<h3>${nm(t[2])}</h3><div class="en">${esc(t[3])}</div><p class="eff">${esc(t[5])}</p>
+<div class="hd"><img src="${icon(k,t,'large')}" alt=""><h3>${nm(t[2])}</h3></div><div class="en">${esc(t[3])}</div><p class="eff">${esc(t[5])}</p>
 ${t[7]>=0?`<div class="need">Demande d'abord : ${esc(v.t[t[7]][2].replace('*',''))} au max</div>`:''}<div class="why">${esc(t[6])}</div>`}
 function draw(){const v=T[cur];tree.style.setProperty('--tc',v.c);
 for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===cur);
 const links=v.t.map(t=>t[7]>=0?`<i class="link" style="--c:${v.t[t[7]][1]+2};grid-row:${v.t[t[7]][0]+1}/${t[0]+1}"></i>`:'').join('');
 const tiers=[0,1,2,3,4,5,6].map(r=>`<span class="tier" style="grid-row:${r+1}">${r*5}</span>`).join('');
-const nodes=v.t.map((t,i)=>`<button class="node${t[0]===6?' final':''}" style="--r:${t[0]+1};--c:${t[1]+2}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(t[2].replace('*',''))}" title="${esc(t[2].replace('*',''))}">${ini(t[2])}<b>${t[4]}</b></button>`).join('');
+const nodes=v.t.map((t,i)=>`<button class="node${t[0]===6?' final':''}" style="--r:${t[0]+1};--c:${t[1]+2}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(t[2].replace('*',''))}" title="${esc(t[2].replace('*',''))}"><img src="${icon(cur,t)}" alt="" loading="lazy" onerror="this.remove()"><span>${ini(t[2])}</span><b>${t[4]}</b></button>`).join('');
 tree.innerHTML=`<div class="board"><h2>${v.nom}</h2><p class="lead">${esc(v.lead)}</p><div class="grid">${tiers}${links}${nodes}</div></div><div class="card" id="card" aria-live="polite">${card(cur,sel)}</div>`}
 function go(k){if(!T[k])k='equilibre';if(k!==cur){cur=k;sel=0}draw()}
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){location.hash=b.dataset.k}});
@@ -262,28 +257,11 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 const h=location.hash.slice(1);go(T[h]?h:'equilibre');
 // liste
 const rows=document.getElementById('rows'),q=document.getElementById('q');
-const all=Object.values(T).flatMap(v=>v.t.map(t=>({v,t})));
+const all=Object.entries(T).flatMap(([k,v])=>(v.k=k,v.t.map(t=>({v,t}))));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function list(){const f=norm(q.value.trim());const r=all.filter(({v,t})=>!f||norm(v.nom+' '+t[2]+' '+t[3]+' '+t[5]).includes(f));
-rows.innerHTML=r.length?r.map(({v,t})=>`<tr><td>${esc(v.nom)}, ligne ${t[0]+1}</td><td><b>${nm(t[2])}</b><br><i style="color:var(--soft);font-size:14px">${esc(t[3])}</i></td><td>${t[4]}</td><td>${esc(t[5])}</td></tr>`).join(''):`<tr><td colspan="4">Aucun talent ne correspond.</td></tr>`}
+rows.innerHTML=r.length?r.map(({v,t})=>`<tr><td>${esc(v.nom)}, ligne ${t[0]+1}</td><td><img class="li" src="${icon(v.k,t)}" alt="" loading="lazy"><b>${nm(t[2])}</b><br><i style="color:var(--soft);font-size:14px">${esc(t[3])}</i></td><td>${t[4]}</td><td>${esc(t[5])}</td></tr>`).join(''):`<tr><td colspan="4">Aucun talent ne correspond.</td></tr>`}
 q.addEventListener('input',list);list();
-// discord
-const msgs=[];
-for(const v of Object.values(T)){
-  const lines=v.t.map(t=>`**${t[2].replace('*','')}** (${t[4]} pt${t[4]>1?'s':''}, ligne ${t[0]+1})${t[7]>=0?` [demande ${v.t[t[7]][2].replace('*','')}]`:''} : ${t[5]}`);
-  let part=[],n=1;const head=k=>`## ${v.nom}${k>1?' (suite)':''}\n`;
-  let len=head(1).length;
-  for(const l of lines){if(len+l.length+1>1900){msgs.push({titre:v.nom,txt:head(n)+part.join('\n')});n++;part=[];len=head(n).length}part.push(l);len+=l.length+1}
-  msgs.push({titre:v.nom,txt:head(n)+part.join('\n')});
-}
-msgs.push({titre:'Renvoi',txt:"## Renvoi (Restauration, ligne 2, 3 pts)\nAvec Renvoi 3/3 on garde **50 %** de sa régénération de mana pendant qu'on incante (15 % sur Classic). On soigne bien plus longtemps avant d'être à sec. Va très bien avec Esprit vif (+15 % d'Esprit). Accessible avec 5 points en Resto."});
-const box=document.getElementById('msgs');
-box.innerHTML=msgs.map((m,i)=>`<div class="msg"><div class="top"><b>Message ${i+1} sur ${msgs.length} · ${esc(m.titre)}</b><button class="cp" data-i="${i}">Copier</button></div><pre></pre></div>`).join('');
-box.querySelectorAll('pre').forEach((p,i)=>p.textContent=msgs[i].txt);
-box.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const txt=msgs[+b.dataset.i].txt;
-  try{await navigator.clipboard.writeText(txt);b.textContent='Copié';b.classList.add('ok')}
-  catch(_){const r=document.createRange();r.selectNodeContents(b.closest('.msg').querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texte sélectionné, fais Ctrl+C'}
-  setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},2500)});
 }
 </script>
 </body>
