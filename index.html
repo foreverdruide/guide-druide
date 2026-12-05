@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talents du Druide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un grimoire de druide qu'on se passe entre guildeux, simple et chaleureux
+   IDEA: un parchemin roulé, écrit à l'encre, avec un sceau de cire
+   PICTURE: l'arbre de talents dessiné comme sur le parchemin, chaque talent est un médaillon
+   COLOUR and TYPE: vélin, encre brun-noir, vert de mousse pour la nature, cire rouge sombre ; IM Fell + Alegreya
+   LAYOUT: un rouleau centré, onglets des trois arbres, l'arbre puis la fiche du talent choisi */
+:root{color-scheme:light dark;
+--bg:light-dark(#3b2a1c,#120d09);
+--vel:light-dark(#efe0bd,#2a2016);--vel2:light-dark(#e4cf9f,#211910);
+--ink:light-dark(#2e2114,#ecdcb8);--soft:light-dark(#6b5338,#b9a17a);
+--moss:light-dark(#3f5d2a,#9cc27a);--wax:light-dark(#8c2a1e,#c8553f);--gold:light-dark(#9a6b1f,#d9a648);
+--line:light-dark(#b9996a,#5a4630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--wax)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.roll{max-width:980px;margin:clamp(12px,3vw,40px) auto;position:relative;
+background:radial-gradient(ellipse at 20% 10%,color-mix(in srgb,var(--vel) 70%,#fff 30%) 0,transparent 55%),
+radial-gradient(ellipse at 85% 90%,var(--vel2) 0,transparent 60%),var(--vel);
+box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 80px color-mix(in srgb,var(--line) 55%,transparent);
+border-radius:6px}
+.roll::before,.roll::after{content:"";position:absolute;left:-10px;right:-10px;height:26px;border-radius:13px;
+background:linear-gradient(var(--vel2),color-mix(in srgb,var(--line) 80%,#000 20%) 55%,var(--vel2));box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.roll::before{top:-13px}.roll::after{bottom:-13px}
+.inner{padding:clamp(34px,6vw,72px) clamp(18px,6vw,72px)}
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}
+header h1{font-size:clamp(34px,6vw,52px);color:var(--ink)}
+header p{margin:10px 0 0;color:var(--soft);font-style:italic;max-width:60ch}
+.seal{width:96px;height:96px}
+@media(max-width:600px){header{grid-template-columns:1fr}.seal{display:none}}
+.drop::first-letter{font-family:"IM Fell English SC",serif;font-size:3.1em;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--wax)}
+</style>
+<div class="roll"><div class="inner">
+<header>
+  <div>
+    <h1>Les talents du Druide</h1>
+    <p>Petit grimoire pour World of Warcraft Forever. Les trois arbres, chaque talent expliqué simplement.</p>
+  </div>
+  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><radialGradient id="w" cx="40%" cy="35%"><stop offset="0" stop-color="#c2473a"/><stop offset="1" stop-color="#6e1d14"/></radialGradient></defs>
+    <path d="M50 4c8 0 10 6 17 8s13-1 17 6 0 11 3 17 9 9 7 17-9 9-11 15 2 13-5 18-12 1-18 5-8 10-16 10-10-6-16-9-14 0-18-6 1-11-2-17-9-9-8-17 7-10 9-16-1-13 6-17 12 1 18-3 9-12 16-12z" fill="url(#w)"/>
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#f0c6a8" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M50 30c-9 8-12 18-10 30 4-6 8-9 10-10 2 1 6 4 10 10 2-12-1-22-10-30z" fill="#f0c6a8" fill-opacity=".7"/>
+    <path d="M50 38v34" stroke="#6e1d14" stroke-width="1.6"/>
+  </svg>
+</header>
+
+<p class="drop">Le druide a trois arbres : <b>Équilibre</b> pour les dégâts à distance, <b>Combat farouche</b> pour le félin et l'ours, et <b>Restauration</b> pour les soins. Il y a 52 talents en tout, mais on n'a que 51 points au niveau 60, donc impossible de tout prendre. Le premier point arrive au niveau 10, puis un par niveau. Chaque ligne de l'arbre s'ouvre tous les 5 points mis dans le même arbre. La double spécialisation existe : on peut garder un build ours et un build soin, par exemple, et changer quand on veut.</p>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}
+.tab{font:20px "IM Fell English SC",serif;color:var(--soft);background:none;border:1px solid var(--line);border-radius:4px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--vel);background:var(--tc);border-color:var(--tc)}
+.tab:focus-visible,.node:focus-visible{outline:2px solid var(--wax);outline-offset:3px}
+.tree{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:18px}
+@media(max-width:760px){.tree{grid-template-columns:1fr}}
+.board{position:relative;padding:18px 14px 22px;border:1px solid var(--line);border-radius:6px;
+background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--line) 25%,transparent) 31px 32px),color-mix(in srgb,var(--vel2) 60%,transparent)}
+.board h2{font-size:30px;color:var(--tc)}
+.board .lead{margin:4px 0 14px;color:var(--soft);font-style:italic;font-size:15px}
+.grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,64px);column-gap:6px;row-gap:8px;position:relative}
+.tier{grid-column:1;align-self:center;font:13px Alegreya,serif;color:var(--soft);text-align:center}
+.link{grid-column:var(--c);justify-self:center;width:3px;background:var(--tc);opacity:.55;margin:32px 0 -32px;border-radius:2px}
+.node{grid-column:var(--c);grid-row:var(--r);justify-self:center;align-self:center;position:relative;width:54px;height:54px;border-radius:50%;
+border:2px solid var(--tc);background:radial-gradient(circle at 35% 30%,var(--vel),var(--vel2));color:var(--tc);
+font:18px "IM Fell English SC",serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.node:hover{transform:scale(1.06)}
+.node[aria-pressed=true]{background:var(--tc);color:var(--vel);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 30%,transparent)}
+.node b{position:absolute;right:-8px;bottom:-6px;font:600 12px Alegreya,serif;background:var(--vel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:0 5px}
+.node.final{border-width:3px;border-color:var(--gold)}
+.card{border-left:3px solid var(--tc);padding:6px 0 6px 20px;align-self:start;position:sticky;top:16px}
+@media(max-width:760px){.card{position:static}}
+.card .where{font-size:14px;color:var(--soft)}
+.card h3{font-size:32px;color:var(--tc);margin:4px 0 2px}
+.card .en{font-style:italic;color:var(--soft);font-size:15px}
+.card .eff{margin:14px 0 8px}
+.card .need{font-size:15px;color:var(--wax)}
+.card .why{margin-top:14px;padding:10px 14px;background:color-mix(in srgb,var(--tc) 10%,transparent);border-radius:4px}
+.card .why::before{content:"En clair : ";font-weight:700}
+.star{color:var(--wax)}
+</style>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<section class="tree" id="tree"></section>
+<p style="font-size:14px;color:var(--soft);margin-top:14px"><span class="star">*</span> Talent renommé en anglais le 25 novembre (Starlight Wrath, Moon and Stars). Le nom français affiché vient des données françaises du jeu et a pu changer depuis. Le chiffre sur chaque médaillon, c'est le nombre de points du talent.</p>
+
+<style>
+.list h2,.box h2,.base h2,.src h2{font-size:clamp(26px,4vw,34px);margin:44px 0 12px;color:var(--ink)}
+.orn{display:block;margin:40px auto 0;width:180px;height:16px;color:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{font:17px "IM Fell English SC",serif;text-align:left;color:var(--soft);border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px dotted var(--line);padding:8px;vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--soft)}
+td:nth-child(3){text-align:right}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.filt input{font:16px Alegreya,serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--vel);color:var(--ink);flex:1 1 220px}
+.box{margin-top:44px;padding:4px 24px 20px;border:1px solid var(--moss);border-radius:6px;background:color-mix(in srgb,var(--moss) 8%,transparent)}
+.box h2{margin-top:18px;color:var(--moss)}
+.base ul{padding-left:20px}.base li{margin:6px 0}
+.src{font-size:15px}.src li{margin:6px 0;overflow-wrap:anywhere}
+footer{margin-top:40px;text-align:center;font-style:italic;color:var(--soft);font-size:14px}
+</style>
+<svg class="orn" viewBox="0 0 180 16" aria-hidden="true"><path d="M0 8h70M110 8h70" stroke="currentColor"/><path d="M90 1l7 7-7 7-7-7z" fill="none" stroke="currentColor"/><circle cx="90" cy="8" r="2" fill="currentColor"/></svg>
+
+<section class="list">
+  <h2>Tous les talents, en liste</h2>
+  <div class="filt"><input id="q" type="search" placeholder="Chercher un talent (ex : renvoi, esquive, mana)" aria-label="Chercher un talent"></div>
+  <table class="stack"><thead><tr><th>Palier</th><th>Talent</th><th>Pts</th><th>Ce que ça fait au max</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<style>
+.disc{margin-top:40px}.disc h2{font-size:clamp(26px,4vw,34px);margin:0 0 8px}
+.disc .msgs{display:grid;gap:14px;margin-top:12px}
+.msg{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:color-mix(in srgb,var(--vel2) 50%,transparent)}
+.msg .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.msg pre{margin:0;max-height:180px;overflow:auto;white-space:pre-wrap;font:13.5px/1.45 Alegreya,serif;color:var(--soft)}
+.cp{font:17px "IM Fell English SC",serif;min-height:44px;padding:6px 16px;border-radius:4px;border:1px solid var(--wax);background:var(--wax);color:#f6e7cf;cursor:pointer}
+.cp.ok{background:var(--moss);border-color:var(--moss)}
+</style>
+<section class="disc" id="discord">
+  <h2>À copier sur Discord</h2>
+  <p>Discord n'affiche pas les tableaux, alors chaque arbre est mis en forme pour un salon Discord, en messages de moins de 2000 caractères. Clique sur « Copier », colle dans Discord, puis passe au message suivant.</p>
+  <div class="msgs" id="msgs"></div>
+</section>
+
+<section class="box" id="renvoi">
+  <h2>Zoom sur Renvoi</h2>
+  <p>D'habitude, quand on lance un sort, la régénération de mana liée à l'Esprit s'arrête pendant 5 secondes. Avec <b>Renvoi 3/3</b> (Restauration, deuxième ligne), on garde <b>50 %</b> de cette régénération même en pleine incantation. Sur Classic c'était 15 %.</p>
+  <p>En vrai, ça veut dire qu'on peut soigner bien plus longtemps avant d'être à sec. Il va très bien avec <b>Esprit vif</b> (+15 % d'Esprit). Il est accessible avec seulement 5 points en Resto, donc un Équilibre peut aussi aller le chercher.</p>
+</section>
+
+<section class="base">
+  <h2>Ce qui est devenu de base</h2>
+  <ul>
+    <li><b>Augure de clarté</b> s'apprend au niveau 20 chez le maître, ce n'est plus un talent.</li>
+    <li><b>Lucioles</b> et <b>Emprise de la nature</b> sont dans le grimoire de base. Lucioles génère de la menace en ours.</li>
+    <li><b>Renaissance</b> marche en combat, et <b>Ranimer</b> sert à relever hors combat.</li>
+    <li>On peut utiliser des <b>armes d'hast</b> et boire des potions en forme animale.</li>
+    <li>La <b>forme de félin</b> s'obtient au niveau 20 par une chaîne de quêtes.</li>
+  </ul>
+  <h2>Quel arbre pour quoi</h2>
+  <table class="stack"><thead><tr><th>Rôle</th><th>Arbre</th><th>Talents clés</th><th>Souvent pris à côté</th></tr></thead><tbody>
+    <tr><td>Dégâts distance</td><td>Équilibre</td><td>Vengeance, Éclipse, Grâce de la nature, Forme de sélénien</td><td>Renvoi, Naturaliste, Changeforme naturel</td></tr>
+    <tr><td>Félin</td><td>Combat farouche</td><td>Griffes aiguisées, Frénésie sanglante, Pourfendre et déchirer, Puissance fluctuante</td><td>Cœur de fauve, Naturaliste</td></tr>
+    <tr><td>Ours</td><td>Combat farouche</td><td>Peau épaisse, Lacérer, Réaction naturelle, Morsure primordiale</td><td>Cœur de fauve</td></tr>
+    <tr><td>Soins</td><td>Restauration</td><td>Renvoi, Prompte guérison, Esprit vif, Croissance sauvage</td><td>Genèse, Majesté et Splendeur de la nature</td></tr>
+  </tbody></table>
+  <p style="font-size:15px;color:var(--soft)">Blizzard change encore des talents par correctifs. En cas de doute, c'est la bulle d'aide en jeu qui fait foi.</p>
+</section>
+
+<section class="src">
+  <h2>Sources</h2>
+  <p>Talents relevés le 5 décembre 2026 dans les données du jeu.</p>
+  <ul>
+    <li><a href="https://www.wowhead.com/forever/fr/talent-calc/druid">Wowhead, calculateur de talents Druide (FR)</a> : noms, points, place dans l'arbre</li>
+    <li><a href="https://www.wowhead.com/forever/talent-calc/druid">Wowhead, calculateur de talents Druide (EN)</a> : effets à jour des correctifs</li>
+    <li><a href="https://www.icy-veins.com/wow-forever/news/forever-balance-druid-talent-changes-and-tuning/">Icy Veins, changements des talents Équilibre</a></li>
+    <li><a href="https://www.warcrafttavern.com/forever/news/balance-druid-receives-surprise-update/">Warcraft Tavern, mise à jour Équilibre du 25 novembre</a></li>
+    <li><a href="https://www.warcrafttavern.com/forever/guides/druid/">Warcraft Tavern, guide Druide</a> : sorts de base, armes d'hast, Ranimer, double spé</li>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-druid-talents/">Conquest Capped, talents comparés à Classic</a></li>
+    <li><a href="https://kami-labs.fr/wow-forever/druide-wow-forever-sorts-et-talents-modifies/">Kami Labs, sorts et talents modifiés</a> : Renvoi 15 % → 50 %, forme de félin par quête</li>
+  </ul>
+</section>
+<footer>Rédigé pour les druides de la guilde.</footer>
+</div></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+// [ligne, colonne, nom, anglais, points, effet, en clair, prérequis(index ou -1)]
+const T={
+equilibre:{nom:"Équilibre",c:"light-dark(#2f5b7c,#86b7dc)",lead:"Le lanceur de sorts : Colère prépare Feu stellaire, et le sélénien booste le raid.",t:[
+[0,1,"Colère améliorée*","Starlight Wrath",5,"Colère et Feu stellaire : -0,5 s d'incantation. Colère : -50 % de mana.","Tes deux sorts de base partent plus vite.",-1],
+[0,2,"Genèse","Genesis",5,"+10 % aux dégâts et soins périodiques de tes sorts et techniques.","Bon pour tout ce qui tique : Éclat lunaire, Essaim, Récupération.",-1],
+[1,0,"Lueur de la lune","Moonglow",3,"Tes sorts de dégâts coûtent 25 % de mana en moins.","Le talent qui évite d'être à sec.",-1],
+[1,1,"Éclat lunaire amélioré*","Moon and Stars",2,"Éclat lunaire : +10 % dégâts et +10 % critique. Feu stellaire ne perd plus de temps d'incantation quand tu prends des coups.","Feu stellaire devient jouable même en prenant des coups.",-1],
+[1,2,"Majesté de la nature","Nature's Majesty",2,"+4 % de critique avec les sorts et la mêlée.","Utile à toutes les spés.",-1],
+[1,3,"Allonge de la Nature","Nature's Reach",2,"+20 % de portée des sorts d'Équilibre offensifs et +4 % de toucher.","Le toucher compte en raid.",-1],
+[2,0,"Sarments améliorés","Improved Entangling Roots",3,"Sarments : +75 % de dégâts, et la cible peut encaisser 75 % de dégâts en plus sans que ça casse.","Plutôt PvP et contrôle.",-1],
+[2,2,"Splendeur de la nature","Nature's Splendor",1,"Durée : Éclat lunaire et Récupération +3 s, Rétablissement +6 s, Essaim d'insectes +2 s.","Moins de sorts à relancer.",4],
+[3,0,"Essaim d'insectes","Insect Swarm",1,"Dégâts de Nature sur 12 s, et la cible a -2 % de chance de toucher.","Le dot de l'Équilibre.",-1],
+[3,1,"Vengeance","Vengeance",5,"+100 % au bonus de dégâts critiques des sorts Arcane et Nature.","Gros gain de dégâts.",3],
+[3,2,"Feu stellaire amélioré","Improved Starfire",2,"Feu stellaire a 15 % de chance d'étourdir la cible 3 s.","Passé de 5 à 2 points fin novembre.",-1],
+[4,0,"Lacis","Overgrowth",2,"Sarments peut toucher 2 cibles de plus.","Contrôle de plusieurs ennemis.",-1],
+[4,1,"Grâce de la nature","Nature's Grace",1,"Après un critique non périodique : +10 % de vitesse d'incantation et -10 % de temps de recharge global pendant 3 s.","Accélère la rotation après chaque crit.",-1],
+[4,2,"Éclipse","Eclipse",3,"Colère : +20 % de critique. Chaque Colère réduit de 0,5 s les 2 prochains Feu stellaire (4 charges max, 15 s).","Le cœur de la rotation.",-1],
+[5,1,"État de rêve","Dreamstate",5,"Quand tu lances Innervation sur un autre joueur, tu reçois aussi 100 % de l'effet.","A remplacé Fureur lunaire le 25 novembre.",-1],
+[6,1,"Forme de sélénien","Moonkin Form",1,"+10 % dégâts Arcane et Nature, chance d'Augure de clarté +100 %, armure des objets +360 %, +3 % de critique au groupe et au raid à 45 m. Protège de la métamorphose. Pas de soins dans cette forme.","Le talent final de l'Équilibre.",-1]]},
+farouche:{nom:"Combat farouche",c:"light-dark(#7a3a20,#e39a6d)",lead:"Un seul arbre pour le félin et pour l'ours. Beaucoup de talents servent aux deux.",t:[
+[0,1,"Férocité","Ferocity",5,"Mutiler, Morsure primordiale, Balayage, Griffe et Griffure coûtent 5 rage ou énergie de moins.","Plus d'attaques pour la même ressource.",-1],
+[0,2,"Fureur","Furor",5,"Ours : +10 rage en entrant dans la forme. Félin : tu retrouves ton énergie d'avant, +10 par seconde passée hors forme d'ours (100 max).","Changer de forme ne te vide plus.",-1],
+[1,0,"Célérité farouche","Feral Swiftness",2,"Félin : +30 % de vitesse de déplacement. +4 % d'esquive.","Pour bouger vite, et un peu d'esquive pour le tank.",-1],
+[1,1,"Instinct farouche","Feral Instinct",3,"Balayage : +30 % de dégâts. En Rôder, tu es repéré comme si tu avais 3 niveaux de plus.","Tank multi-cibles et furtivité.",-1],
+[1,2,"Impact brutal","Brutal Impact",2,"Sonner et Traquenard étourdissent 1 s de plus. Sonner : -30 s de recharge.","Contrôle, surtout en PvP.",-1],
+[1,3,"Peau épaisse","Thick Hide",3,"En forme d'ours, de félin ou de sélénien : bonus d'armure de base selon ton niveau et ta défense, multiplié par la forme.","Indispensable pour tanker.",-1],
+[2,0,"Attaques lacérantes","Shredding Attacks",3,"Lambeau : -18 énergie. Lacérer : -3 rage.","Félin et ours.",-1],
+[2,1,"Furie sauvage","Savage Fury",2,"Griffe, Griffure, Lambeau, Mutiler et Balayage : +10 % de dégâts.","Ouvre Lacérer.",-1],
+[2,2,"Charge farouche","Feral Charge",1,"Ours : charge, immobilise et interrompt le sort pendant 4 s. Félin : bondit derrière la cible (8 à 25 m, 30 s de recharge).","Un interrupt et un rapprochement.",-1],
+[2,3,"Griffes aiguisées","Sharpened Claws",2,"+6 % de critique en forme d'ours et de félin.","Ouvre Frénésie sanglante.",-1],
+[3,0,"Frappes de prédateur","Predatory Strikes",3,"En forme : puissance d'attaque en mêlée +150 % de ton niveau.","Ouvre Pourfendre et déchirer.",-1],
+[3,1,"Lacérer","Lacerate",1,"Ours : saignement de 20 dégâts sur 15 s, +20 % des dégâts de l'arme par cumul déjà présent. Se cumule 5 fois. Beaucoup de menace.","Le bouton de menace du tank.",7],
+[3,2,"Discipline prédatrice","Predatory Discipline",1,"Morsure féroce ne consomme plus l'énergie en trop, mais fait toujours des dégâts en plus selon cette énergie.","Ouvre Puissance fluctuante.",-1],
+[3,3,"Frénésie sanglante","Blood Frenzy",2,"Ours : +5 rage à chaque critique. Félin : chaque critique d'une technique à point de combo en ajoute un de plus.","Plus de ressources grâce aux crits.",9],
+[4,1,"Chef de la meute","Leader of the Pack",1,"En forme d'ours ou de félin : +3 % de critique au groupe et au raid à 45 m.","Très demandé en raid.",-1],
+[4,3,"Instinct naturel","Natural Instinct",2,"+20 % au bonus de dégâts critiques en mêlée. Tes soins augmentent de 25 % de ton Intelligence.","Dégâts félin, et un peu de soin en plus.",-1],
+[5,0,"Pourfendre et déchirer","Rend and Tear",5,"+15 % de dégâts en mêlée contre une cible qui saigne.","Garder Griffure et Lacérer actifs.",10],
+[5,3,"Réaction naturelle","Natural Reaction",5,"+10 % d'esquive, et +5 rage à chaque esquive.","Le talent tank par excellence.",-1],
+[6,1,"Morsure primordiale","Primal Bite",1,"Ours : morsure à 100 % des dégâts normaux +42, avec beaucoup de menace.","Talent final côté tank.",14],
+[6,2,"Puissance fluctuante","Shifting Power",1,"Félin : convertit du mana en 40 énergie, sans changer de forme. Coût réduit par ce qui baisse le coût des changements de forme.","Talent final côté félin.",12]]},
+restauration:{nom:"Restauration",c:"light-dark(#3f6a26,#9cc97a)",lead:"Les soins sur la durée, les gros soins d'urgence, et l'Esprit pour tenir en mana.",t:[
+[0,1,"Focalisation de la nature","Nature's Focus",5,"Sorts Arcane et Nature : 70 % de chance de ne pas perdre de temps d'incantation quand tu prends des coups.","Pour soigner ou caster sous les coups.",-1],
+[0,2,"Cœur de fauve","Heart of the Wild",5,"+10 % d'Intelligence. Ours : +20 % d'Endurance. Félin : +10 % de Force.","Utile pour toutes les spés.",-1],
+[1,0,"Naturaliste","Naturalist",5,"Toucher guérisseur et Croissance sauvage : -0,5 s d'incantation. +10 % de tous tes dégâts.","Ouvre Rapidité de la nature.",-1],
+[1,1,"Renvoi","Reflection",3,"Tu gardes 50 % de ta régénération de mana pendant que tu incantes.","Voir le zoom plus bas.",-1],
+[1,2,"Changeforme naturel","Natural Shapeshifter",3,"Tous les changements de forme coûtent 30 % de mana en moins.","Pratique pour tout le monde.",-1],
+[2,1,"Discrétion","Subtlety",3,"Sorts de Nature et Arcane : -30 % de menace.","Évite de prendre l'aggro.",-1],
+[2,2,"Don de la Nature","Gift of Nature",5,"+10 % à tous tes soins.","La base du soigneur.",-1],
+[2,3,"Floraison","Bloom",1,"Quand Récupération ou Rétablissement se termine, la cible est soignée de 100 % de ton Esprit (50 % si le sort est dissipé).","Un soin gratuit en fin de hot.",-1],
+[3,1,"Tranquillité de l'esprit","Tranquil Spirit",5,"Toucher guérisseur et Tranquillité : -10 % de mana.","Économie de mana.",-1],
+[3,2,"Récupération améliorée","Improved Rejuvenation",3,"Récupération : +15 % d'effet.","Ouvre Rétablissement amélioré.",-1],
+[3,3,"Prompte guérison","Swiftmend",1,"Soin instantané sur une cible qui a ta Récupération ou ton Rétablissement, égal à tout le soin de ce hot.","Le gros soin d'urgence.",-1],
+[4,0,"Rapidité de la nature","Nature's Swiftness",1,"Ton prochain sort de Nature devient instantané.","Pour un soin ou un rez en urgence.",2],
+[4,1,"Esprit vif","Living Spirit",3,"+15 % d'Esprit.","Plus de mana, et Floraison plus forte.",-1],
+[4,3,"Tranquillité améliorée","Improved Tranquility",2,"Tranquillité ne génère plus de menace et a -60 % de recharge.","Le soin de groupe revient bien plus souvent.",-1],
+[5,2,"Rétablissement amélioré","Improved Regrowth",5,"Rétablissement : +50 % de chance de critique.","Un soin direct très fiable.",9],
+[6,1,"Croissance sauvage","Wild Growth",1,"Soigne la cible et son groupe (à 43,5 m) sur 7 s. Le gros des soins arrive au début.","Le talent final du soigneur.",12]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=s=>esc(s).replace('*','<span class="star">*</span>');
+const ini=s=>s.replace('*','').split(/[ '’]/).filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('')||s[0];
+const tabs=document.getElementById('tabs'),tree=document.getElementById('tree');
+let cur='equilibre',sel=0;
+tabs.innerHTML=Object.entries(T).map(([k,v])=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}" style="--tc:${v.c}">${v.nom}</button>`).join('');
+function card(k,i){const v=T[k],t=v.t[i];return `<div class="where">${v.nom} · ligne ${t[0]+1} (${t[0]*5} points dans l'arbre) · ${t[4]} point${t[4]>1?'s':''}</div>
+<h3>${nm(t[2])}</h3><div class="en">${esc(t[3])}</div><p class="eff">${esc(t[5])}</p>
+${t[7]>=0?`<div class="need">Demande d'abord : ${esc(v.t[t[7]][2].replace('*',''))} au max</div>`:''}<div class="why">${esc(t[6])}</div>`}
+function draw(){const v=T[cur];tree.style.setProperty('--tc',v.c);
+for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===cur);
+const links=v.t.map(t=>t[7]>=0?`<i class="link" style="--c:${v.t[t[7]][1]+2};grid-row:${v.t[t[7]][0]+1}/${t[0]+1}"></i>`:'').join('');
+const tiers=[0,1,2,3,4,5,6].map(r=>`<span class="tier" style="grid-row:${r+1}">${r*5}</span>`).join('');
+const nodes=v.t.map((t,i)=>`<button class="node${t[0]===6?' final':''}" style="--r:${t[0]+1};--c:${t[1]+2}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(t[2].replace('*',''))}" title="${esc(t[2].replace('*',''))}">${ini(t[2])}<b>${t[4]}</b></button>`).join('');
+tree.innerHTML=`<div class="board"><h2>${v.nom}</h2><p class="lead">${esc(v.lead)}</p><div class="grid">${tiers}${links}${nodes}</div></div><div class="card" id="card" aria-live="polite">${card(cur,sel)}</div>`}
+function go(k){if(!T[k])k='equilibre';if(k!==cur){cur=k;sel=0}draw()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){location.hash=b.dataset.k}});
+tree.addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;sel=+n.dataset.i;
+for(const x of tree.querySelectorAll('.node'))x.setAttribute('aria-pressed',x===n);document.getElementById('card').innerHTML=card(cur,sel)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const h=location.hash.slice(1);go(T[h]?h:'equilibre');
+// liste
+const rows=document.getElementById('rows'),q=document.getElementById('q');
+const all=Object.values(T).flatMap(v=>v.t.map(t=>({v,t})));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function list(){const f=norm(q.value.trim());const r=all.filter(({v,t})=>!f||norm(v.nom+' '+t[2]+' '+t[3]+' '+t[5]).includes(f));
+rows.innerHTML=r.length?r.map(({v,t})=>`<tr><td>${esc(v.nom)}, ligne ${t[0]+1}</td><td><b>${nm(t[2])}</b><br><i style="color:var(--soft);font-size:14px">${esc(t[3])}</i></td><td>${t[4]}</td><td>${esc(t[5])}</td></tr>`).join(''):`<tr><td colspan="4">Aucun talent ne correspond.</td></tr>`}
+q.addEventListener('input',list);list();
+// discord
+const msgs=[];
+for(const v of Object.values(T)){
+  const lines=v.t.map(t=>`**${t[2].replace('*','')}** (${t[4]} pt${t[4]>1?'s':''}, ligne ${t[0]+1})${t[7]>=0?` [demande ${v.t[t[7]][2].replace('*','')}]`:''} : ${t[5]}`);
+  let part=[],n=1;const head=k=>`## ${v.nom}${k>1?' (suite)':''}\n`;
+  let len=head(1).length;
+  for(const l of lines){if(len+l.length+1>1900){msgs.push({titre:v.nom,txt:head(n)+part.join('\n')});n++;part=[];len=head(n).length}part.push(l);len+=l.length+1}
+  msgs.push({titre:v.nom,txt:head(n)+part.join('\n')});
+}
+msgs.push({titre:'Renvoi',txt:"## Renvoi (Restauration, ligne 2, 3 pts)\nAvec Renvoi 3/3 on garde **50 %** de sa régénération de mana pendant qu'on incante (15 % sur Classic). On soigne bien plus longtemps avant d'être à sec. Va très bien avec Esprit vif (+15 % d'Esprit). Accessible avec 5 points en Resto."});
+const box=document.getElementById('msgs');
+box.innerHTML=msgs.map((m,i)=>`<div class="msg"><div class="top"><b>Message ${i+1} sur ${msgs.length} · ${esc(m.titre)}</b><button class="cp" data-i="${i}">Copier</button></div><pre></pre></div>`).join('');
+box.querySelectorAll('pre').forEach((p,i)=>p.textContent=msgs[i].txt);
+box.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const txt=msgs[+b.dataset.i].txt;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copié';b.classList.add('ok')}
+  catch(_){const r=document.createRange();r.selectNodeContents(b.closest('.msg').querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texte sélectionné, fais Ctrl+C'}
+  setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},2500)});
+}
+</script>
+</body>
+</html>
